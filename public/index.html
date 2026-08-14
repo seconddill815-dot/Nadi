@@ -1,1 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#8f3155">
+  <title>Для Надюши 💌</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <div class="hearts" id="hearts"></div>
 
+  <button class="music-toggle" id="musicToggle" aria-label="Включить музыку">
+    <span id="musicIcon">♫</span>
+    <small id="musicLabel">музыка</small>
+  </button>
+  <audio id="music" loop preload="none">
+    <source src="/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <main>
+    <!-- STEP 1 -->
+    <section class="screen active" id="screen1">
+      <div class="top-note">ЛИЧНОЕ ПИСЬМО · 01</div>
+      <div class="envelope-scene">
+        <div class="envelope" id="envelope">
+          <div class="envelope-body"></div>
+          <div class="letter">
+            <div class="letter-top">ДЛЯ НАДЮШИ ❤️</div>
+            <h1>У меня есть<br><em>один вопрос...</em></h1>
+            <p>Но сначала тебе нужно открыть это письмо.</p>
+            <div class="signature">Твой человек</div>
+          </div>
+          <div class="flap"></div>
+          <button class="wax" id="wax" aria-label="Открыть конверт">♥</button>
+        </div>
+      </div>
+      <div class="instruction">Нажми на печать</div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="screen" id="screen2">
+      <div class="progress">02 / 04</div>
+      <div class="content">
+        <div class="eyebrow">НАДЮША, ЭТО ТЕБЕ</div>
+        <h2>Пойдём со мной<br><em>на свидание?</em></h2>
+        <p class="lead">Я хочу устроить для нас красивый вечер. А кое-какие детали предлагаю выбрать тебе.</p>
+
+        <div class="mini-card">
+          <div class="mini-heart">♥</div>
+          <div>
+            <b>Билет на двоих</b>
+            <span>Дата и детали выберем вместе</span>
+          </div>
+        </div>
+
+        <button class="main-btn" id="continueBtn">Хочу посмотреть →</button>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="screen" id="screen3">
+      <div class="progress">03 / 04</div>
+      <div class="content">
+        <div class="eyebrow">ВЫБЕРЕМ ВМЕСТЕ</div>
+        <h2>Каким будет<br><em>наш вечер?</em></h2>
+
+        <div class="options">
+          <button class="option selected" data-option="Ресторан">
+            <span class="option-icon">🍽️</span>
+            <strong>Ресторан</strong>
+            <small>вкусно и красиво</small>
+          </button>
+          <button class="option" data-option="Детектив">
+            <span class="option-icon">🔎</span>
+            <strong>Детектив</strong>
+            <small>немного загадок</small>
+          </button>
+          <button class="option" data-option="Кальян">
+            <span class="option-icon">🫖</span>
+            <strong>Кальян</strong>
+            <small>спокойный вечер</small>
+          </button>
+          <button class="option" data-option="Сюрприз">
+            <span class="option-icon">🎁</span>
+            <strong>Сюрприз</strong>
+            <small>это пока секрет</small>
+          </button>
+        </div>
+
+        <div class="fields">
+          <label>Когда тебе удобно?</label>
+          <div class="chips" id="dates">
+            <button class="chip selected" data-date="27 августа">27 августа</button>
+            <button class="chip" data-date="28 августа">28 августа</button>
+            <button class="chip" data-date="29 августа">29 августа</button>
+          </div>
+
+          <label>Во сколько?</label>
+          <div class="chips" id="times">
+            <button class="chip selected" data-time="18:00">18:00</button>
+            <button class="chip" data-time="19:00">19:00</button>
+            <button class="chip" data-time="20:00">20:00</button>
+          </div>
+        </div>
+
+        <button class="main-btn" id="toFinal">Всё выбрала →</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="screen final-screen" id="screen4">
+      <div class="progress">04 / 04</div>
+      <div class="content final-content">
+        <div class="ticket-mini">
+          <span>ADMIT TWO · N + N</span>
+          <b id="ticketDate">27 АВГУСТА</b>
+          <strong id="ticketActivity">РЕСТОРАН</strong>
+          <small id="ticketTime">18:00</small>
+        </div>
+
+        <div class="eyebrow">ПОСЛЕДНИЙ ВОПРОС</div>
+        <h2>Ну что, Надюша?<br><em>Пойдёшь со мной?</em></h2>
+        <p class="lead">Только честно. Хотя я очень надеюсь на один конкретный ответ 😌</p>
+
+        <div class="answer-zone" id="answerZone">
+          <button class="yes-btn" id="yesBtn">ДА, ПОЙДУ ❤️</button>
+          <button class="no-btn" id="noBtn">Нет</button>
+        </div>
+
+        <p class="attempts" id="attempts"></p>
+        <div class="success" id="success">
+          <div class="success-heart">♥</div>
+          <h3>Я так и знал! 🥰</h3>
+          <p>Твой ответ отправлен. Теперь осталось дождаться нашего вечера.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>
